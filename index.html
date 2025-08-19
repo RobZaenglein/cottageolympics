@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Competition Scheduler</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Game Competition Scheduler</h1>
+            <p>Schedule 9 teams across 5 games with optimal match distribution</p>
+        </header>
+        
+        <div class="controls">
+            <div class="input-group">
+                <div class="input-field">
+                    <label for="numTeams">Number of Teams:</label>
+                    <input type="number" id="numTeams" min="2" value="9" class="number-input">
+                </div>
+                <div class="input-field">
+                    <label for="numGames">Number of Games:</label>
+                    <input type="number" id="numGames" min="1" value="5" class="number-input">
+                </div>
+                <div class="input-field">
+                    <label for="numAttempts">Number of Attempts:</label>
+                    <input type="number" id="numAttempts" min="1" value="1" class="number-input">
+                </div>
+            </div>
+            <div class="rules-group">
+                <div class="rule-toggle">
+                    <input type="radio" name="scheduleType" id="playEachTeamOnce" checked>
+                    <label for="playEachTeamOnce">Each team plays each other once</label>
+                </div>
+                <div class="rule-toggle">
+                    <input type="radio" name="scheduleType" id="playEachGameTwice">
+                    <label for="playEachGameTwice">Each team plays each game twice</label>
+                </div>
+                <div class="rule-toggle">
+                    <input type="radio" name="scheduleType" id="playPerfectSchedule">
+                    <label for="playPerfectSchedule">Perfect Schedule (requires (games×2)+1 teams)</label>
+                </div>
+            </div>
+            <div class="button-group">
+                <button id="generateBtn" class="btn btn-primary">Generate Schedule</button>
+                <button id="clearBtn" class="btn btn-secondary">Clear Schedule</button>
+            </div>
+        </div>
+        
+        <div class="stats-container collapsible">
+            <div class="stats-header">
+                <h2>Statistics</h2>
+                <button id="toggleStats" class="btn btn-secondary">Show/Hide</button>
+            </div>
+            <div class="stats-content">
+                <div id="teamStats" class="team-stats"></div>
+                <div id="gameStats" class="game-stats"></div>
+            </div>
+        </div>
+
+        <div class="schedule-container">
+            <div id="scheduleOutput" class="schedule-output"></div>
+        </div>
+    </div>
+    
+    <script src="playEachTeamOnce.js"></script>
+    <script src="playEachGameTwice.js"></script>
+    <script src="playPerfectSchedule.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
